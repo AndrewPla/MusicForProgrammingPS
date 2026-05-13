@@ -182,9 +182,10 @@ function Invoke-MFPLocalPlay {
     }
     else {
         # Windows — open with the default associated application
-        Write-Verbose "Using Start-Process on Windows"
+        Write-Verbose "Using Invoke-Item on Windows"
         try {
-            $proc = Start-Process -FilePath $FilePath -PassThru
+            # Change Start-Process to Invoke-Item
+            Invoke-Item -Path $FilePath -ErrorAction Stop
             if ($Foreground -and $proc) {
                 Wait-Process -Id $proc.Id
                 Clear-MFPPlaybackState
