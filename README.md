@@ -11,7 +11,7 @@ Works on **Windows**, **macOS**, and **Linux** (PowerShell 5.1+ / PowerShell 7+)
 ### Option A — Clone and import manually
 
 ```powershell
-git clone https://github.com/yourname/MusicForProgrammingPS.git
+git clone https://github.com/AndrewPla/MusicForProgrammingPS.git
 Import-Module ./MusicForProgrammingPS/MusicForProgrammingPS.psd1
 ```
 
