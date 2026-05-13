@@ -107,7 +107,6 @@ function Start-MusicForProgramming {
         $result = "$result (untracked player)"
     }
 
-    Write-Host $result
     return $result
 }
 
@@ -184,7 +183,6 @@ function Invoke-MFPLocalPlay {
         # Windows — open with the default associated application
         Write-Verbose "Using Invoke-Item on Windows"
         try {
-            # Change Start-Process to Invoke-Item
             Invoke-Item -Path $FilePath -ErrorAction Stop
             if ($Foreground -and $proc) {
                 Wait-Process -Id $proc.Id
