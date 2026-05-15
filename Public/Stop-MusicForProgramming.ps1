@@ -51,7 +51,7 @@ function Stop-MusicForProgramming {
             Stop-Process -Id $procId -Force:$Force
             Clear-MFPPlaybackState
             $msg = "Stopped Music For Programming playback (PID $procId)."
-            Write-Host $msg
+            Write-Information $msg
             return $msg
         }
         catch {

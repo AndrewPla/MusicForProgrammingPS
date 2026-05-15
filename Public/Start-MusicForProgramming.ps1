@@ -184,6 +184,10 @@ function Invoke-MFPLocalPlay {
         Write-Verbose "Using Invoke-Item on Windows"
         try {
             Invoke-Item -Path $FilePath -ErrorAction Stop
+            Start-Sleep -Milliseconds 500 # Brief pause
+            # Not ideal - assuming windows.media.player as the default app
+            $proc = Get-Process -Name Microsoft.Media.Player -ErrorAction SilentlyContinue
+
             if ($Foreground -and $proc) {
                 Wait-Process -Id $proc.Id
                 Clear-MFPPlaybackState
