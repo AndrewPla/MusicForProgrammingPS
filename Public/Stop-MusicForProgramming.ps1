@@ -36,26 +36,26 @@ function Stop-MusicForProgramming {
         return $msg
     }
 
-    $pid = $script:CurrentPlayback.ProcessId
-    $proc = Get-Process -Id $pid -ErrorAction SilentlyContinue
+    $procId = $script:CurrentPlayback.ProcessId
+    $proc = Get-Process -Id $procId -ErrorAction SilentlyContinue
 
     if (-not $proc) {
         Clear-MFPPlaybackState
-        $msg = "Tracked playback process $pid is no longer running."
+        $msg = "Tracked playback process $procId is no longer running."
         Write-Warning $msg
         return $msg
     }
 
-    if ($PSCmdlet.ShouldProcess("PID $pid", 'Stop playback')) {
+    if ($PSCmdlet.ShouldProcess("PID $procId", 'Stop playback')) {
         try {
-            Stop-Process -Id $pid -Force:$Force
+            Stop-Process -Id $procId -Force:$Force
             Clear-MFPPlaybackState
-            $msg = "Stopped Music For Programming playback (PID $pid)."
+            $msg = "Stopped Music For Programming playback (PID $procId)."
             Write-Host $msg
             return $msg
         }
         catch {
-            throw "Failed to stop playback process ${pid}: $_"
+            throw "Failed to stop playback process ${procId}: $_"
         }
     }
 }
