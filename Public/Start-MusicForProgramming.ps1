@@ -107,7 +107,6 @@ function Start-MusicForProgramming {
         $result = "$result (untracked player)"
     }
 
-    Write-Host $result
     return $result
 }
 
@@ -182,9 +181,13 @@ function Invoke-MFPLocalPlay {
     }
     else {
         # Windows — open with the default associated application
-        Write-Verbose "Using Start-Process on Windows"
+        Write-Verbose "Using Invoke-Item on Windows"
         try {
-            $proc = Start-Process -FilePath $FilePath -PassThru
+            Invoke-Item -Path $FilePath -ErrorAction Stop
+            Start-Sleep -Milliseconds 500 # Brief pause
+            # Not ideal - assuming windows.media.player as the default app
+            $proc = Get-Process -Name Microsoft.Media.Player -ErrorAction SilentlyContinue
+
             if ($Foreground -and $proc) {
                 Wait-Process -Id $proc.Id
                 Clear-MFPPlaybackState
